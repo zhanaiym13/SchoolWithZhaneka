@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Кері Байланыс Генераторы — Прототип</title>
+    <title>AI Кері Байланыс Генераторы</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,43 +14,85 @@
         }
 
         body {
-            background: linear-gradient(135deg, #e0f7fa 0%, #e8eaf6 50%, #f3e5f5 100%);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.22), transparent 36%),
+                radial-gradient(circle at 88% 14%, rgba(106, 27, 154, 0.22), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(13, 71, 161, 0.18), transparent 45%),
+                linear-gradient(135deg, #dceeff 0%, #e7e9ff 48%, #f3e2ff 100%);
             color: #263238;
             min-height: 100vh;
-            padding: 28px 16px;
+            padding: 24px 16px 40px;
         }
 
-        .proto-wrap {
-            max-width: 1020px;
+        .site-shell {
+            max-width: 1040px;
             margin: 0 auto;
-            background: #ffffff;
-            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
             border: 3px solid #6a1b9a;
-            box-shadow: 0 15px 40px rgba(74, 20, 140, 0.14);
+            box-shadow: 0 18px 46px rgba(7, 25, 82, 0.18);
             overflow: hidden;
         }
 
-        .proto-header {
-            background: linear-gradient(135deg, #040d3a 0%, #0d47a1 65%, #4a148c 100%);
+        .site-header {
+            background:
+                linear-gradient(135deg, rgba(4, 13, 58, 0.94) 0%, rgba(13, 71, 161, 0.9) 60%, rgba(74, 20, 140, 0.92) 100%);
             color: #ffffff;
-            padding: 24px 28px;
+            padding: 26px 28px 18px;
             border-bottom: 4px solid #00e5ff;
         }
 
-        .proto-header h1 {
-            font-size: 1.5rem;
+        .site-header h1 {
+            font-size: 1.65rem;
             font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.6px;
             margin-bottom: 6px;
         }
 
-        .proto-header p {
+        .site-header p {
             font-size: 0.92rem;
             color: #e3f2fd;
+            margin-bottom: 18px;
         }
 
-        .proto-body {
+        /* Закладкалар (Қойындылар) */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 2px solid rgba(0, 229, 255, 0.55);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 229, 255, 0.22);
+        }
+
+        .tab-btn.active {
+            background: #00e5ff;
+            color: #040d3a;
+            border-color: #00e5ff;
+            font-weight: 800;
+        }
+
+        .page-view {
+            display: none;
             padding: 24px;
+        }
+
+        .page-view.active {
+            display: block;
         }
 
         .info-strip {
@@ -98,35 +140,6 @@
             font-weight: 800;
             color: #311b92;
             margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .inclusive-box {
-            background: #fffde7;
-            border: 2px solid #fbc02d;
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 20px;
-        }
-
-        .inclusive-toggle {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            color: #1a237e;
-            cursor: pointer;
-            font-size: 0.92rem;
-        }
-
-        .inclusive-note {
-            margin-top: 8px;
-            font-size: 0.84rem;
-            color: #455a64;
         }
 
         .photo-upload-box {
@@ -168,14 +181,14 @@
             color: #1b5e20;
         }
 
-        .proto-grid {
+        .work-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 22px;
         }
 
         @media (max-width: 768px) {
-            .proto-grid {
+            .work-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -250,68 +263,106 @@
             font-weight: 800;
         }
 
-        .inclusive-mode {
-            background: #121212 !important;
-            color: #ffffff !important;
-        }
-
-        .inclusive-mode .proto-wrap {
-            background: #1e1e1e;
-            border-color: #ffd54f;
-        }
-
-        .inclusive-mode .info-card,
-        .inclusive-mode .photo-upload-box,
-        .inclusive-mode .descriptor-box,
-        .inclusive-mode .feedback-card {
-            background: #262626;
+        /* Бөлек страница: Ерекше балаларға арналған бет */
+        .special-page {
+            background: #161822;
             color: #ffffff;
-            border-color: #ffd54f;
+            border-radius: 18px;
+            padding: 24px;
+            border: 3px solid #ffd54f;
         }
 
-        .inclusive-mode .info-card span,
-        .inclusive-mode .inclusive-note {
-            color: #eceff1;
+        .special-banner {
+            background: #262a3b;
+            border-left: 6px solid #ffd54f;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
         }
 
-        .inclusive-mode .box-title,
-        .inclusive-mode .info-card strong,
-        .inclusive-mode .field label,
-        .inclusive-mode .inclusive-toggle {
+        .special-banner h2 {
             color: #ffe082;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
         }
 
-        .inclusive-mode .field input,
-        .inclusive-mode .field textarea {
-            background: #121212;
+        .special-banner p {
+            color: #f5f5f5;
+            font-size: 1rem;
+        }
+
+        .special-page .descriptor-box,
+        .special-page .photo-upload-box,
+        .special-page .feedback-card {
+            background: #222636;
             color: #ffffff;
             border-color: #ffd54f;
+        }
+
+        .special-page .box-title,
+        .special-page .field label {
+            color: #ffe082;
+            font-size: 1rem;
+        }
+
+        .special-page .field input,
+        .special-page .field textarea {
+            background: #11131b;
+            color: #ffffff;
+            border-color: #ffd54f;
+            font-size: 1.08rem;
+            line-height: 1.6;
+        }
+
+        .special-page .btn-check,
+        .special-page .btn-camera {
+            background: #ffd54f;
+            color: #11131b;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .special-page .metrics {
+            background: #332e10;
+            color: #fff59d;
             font-size: 1.05rem;
         }
 
-        .inclusive-mode .metrics {
-            background: #333300;
-            color: #fff59d;
+        .special-page .feedback-list li {
+            font-size: 1.08rem;
+            line-height: 1.6;
         }
 
-        .inclusive-mode .feedback-list li {
-            font-size: 1.04rem;
+        .special-page .photo-status {
+            color: #a5d6a7;
+            font-size: 0.98rem;
         }
     </style>
 </head>
 <body>
 
-    <div class="proto-wrap">
-        <div class="proto-header">
-            <h1>🤖 AI Кері Байланыс Генераторы — Прототип</h1>
+    <div class="site-shell">
+        <div class="site-header">
+            <h1>🤖 AI Кері Байланыс Генераторы</h1>
             <p>БЖБ/ТЖБ жұмыстарын дескриптор арқылы тексеру және конструктивті кері байланыс жүйесі</p>
+
+            <!-- Закладкалар -->
+            <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" id="tab-main" onclick="switchTab('main')">
+                    📌 Негізгі бет
+                </button>
+                <button type="button" class="tab-btn" id="tab-special" onclick="switchTab('special')">
+                    ♿ Ерекше балаларға арналған бет
+                </button>
+            </div>
         </div>
 
-        <div class="proto-body">
+        <!-- 1-ЗАКЛАДКА: НЕГІЗГІ БЕТ -->
+        <div class="page-view active" id="view-main">
             <div class="info-strip">
                 <div class="info-card">
                     <strong>1. Дескриптор орнату</strong>
-                    <span>Бағалау критерийлері мен тірек сөздерді бөлек енгізіңіз.</span>
+                    <span>Бағалау критерийлері мен талаптарды бөлек енгізіңіз.</span>
                 </div>
                 <div class="info-card">
                     <strong>2. Жұмысты жүктеу</strong>
@@ -319,92 +370,141 @@
                 </div>
                 <div class="info-card">
                     <strong>3. Кері байланыс</strong>
-                    <span>Дескрипторға сай балл мен түсінікті кері байланыс алыңыз.</span>
+                    <span>Дескрипторға сай балл мен кері байланыс алыңыз.</span>
                 </div>
             </div>
 
-            <div class="inclusive-box">
-                <label class="inclusive-toggle">
-                    <input type="checkbox" id="inclusiveSwitch" onchange="toggleInclusiveMode()">
-                    <span>♿ Ерекше білімді қажет ететін балаларға арналған режим (ірі мәтін, қарама-қайшы фон, қысқа кері байланыс)</span>
-                </label>
-                <p class="inclusive-note">Бұл бөлімше оқушыға ақпаратты оқуды жеңілдету үшін үлкен қаріп пен нақты қолдау сөздерін ұсынады.</p>
-            </div>
-
+            <!-- Бөлек дескриптор блогы -->
             <div class="descriptor-box">
-                <div class="box-title">
-                    <span>📌 Дескриптор енгізу бөлімі</span>
-                </div>
+                <div class="box-title">📌 Дескриптор енгізу бөлімі</div>
                 <div class="field" style="margin-bottom: 0;">
-                    <label for="descriptorInput">Бағалау дескрипторы / талаптары:</label>
-                    <input type="text" id="descriptorInput" value="Анықтаманың дұрыстығы, себеп-салдар байланысы және мысал/дәлелдің болуы.">
+                    <label for="mainDescriptor">Бағалау дескрипторы / талаптары:</label>
+                    <input type="text" id="mainDescriptor" value="Анықтаманың дұрыстығы, себеп-салдар байланысы және мысал/дәлелдің болуы.">
                 </div>
             </div>
 
+            <!-- Фотоға түсіріп жүктеу -->
             <div class="photo-upload-box">
-                <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event)">
-                <button type="button" class="btn-camera" onclick="document.getElementById('cameraInput').click()">📷 Фотоға түсіріп жүктеу</button>
-                <div class="photo-status" id="photoStatus"></div>
-                <div class="photo-preview" id="photoPreview">
-                    <img id="previewImg" src="" alt="Жүктелген фото">
+                <input type="file" id="mainCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'main')">
+                <button type="button" class="btn-camera" onclick="document.getElementById('mainCameraInput').click()">📷 Фотоға түсіріп жүктеу</button>
+                <div class="photo-status" id="mainPhotoStatus"></div>
+                <div class="photo-preview" id="mainPhotoPreview">
+                    <img id="mainPreviewImg" src="" alt="Жүктелген фото">
                 </div>
             </div>
 
-            <div class="proto-grid">
+            <!-- Жұмысты тексеру және кері байланыс -->
+            <div class="work-grid">
                 <div>
                     <div class="field">
-                        <label for="studentName">Оқушының аты-жөні:</label>
-                        <input type="text" id="studentName" value="Абай Гүлзат">
+                        <label for="mainStudentName">Оқушының аты-жөні:</label>
+                        <input type="text" id="mainStudentName" value="Абай Гүлзат">
                     </div>
                     <div class="field">
-                        <label for="answerText">Оқушы жауабы:</label>
-                        <textarea id="answerText" rows="4">Фотосинтез — өсімдіктердің күн сәулесі арқылы бейорганикалық заттардан органикалық зат түзу процесі. Себебі хлорофилл жарық энергиясын сіңіріп, оттегі бөледі.</textarea>
+                        <label for="mainAnswerText">Оқушы жауабы:</label>
+                        <textarea id="mainAnswerText" rows="4">Фотосинтез — өсімдіктердің күн сәулесі арқылы бейорганикалық заттардан органикалық зат түзу процесі. Себебі хлорофилл жарық энергиясын сіңіріп, оттегі бөледі.</textarea>
                     </div>
-                    <button type="button" class="btn-check" onclick="evaluateByDescriptor()">Дескриптормен тексеру</button>
+                    <button type="button" class="btn-check" onclick="evaluateWork('main')">Дескриптормен тексеру</button>
                 </div>
 
                 <div class="feedback-card">
-                    <h3 id="fbTitle" style="color: #1b5e20; font-size: 1.05rem;">✅ Абай Гүлзат жұмысы сәтті бағаланды!</h3>
+                    <h3 id="mainFbTitle" style="color: #1b5e20; font-size: 1.05rem;">✅ Абай Гүлзат жұмысы бағаланды!</h3>
                     <div class="metrics">
-                        <span id="fbScore">Балл: 8 / 10</span>
-                        <span id="fbWords">Сөз саны: 19 сөз</span>
+                        <span id="mainFbScore">Балл: 8 / 10</span>
+                        <span id="mainFbWords">Сөз саны: 19 сөз</span>
                     </div>
                     <div style="font-weight: 700; color: #311b92; margin-bottom: 8px; font-size: 0.9rem;">Кері байланыс:</div>
-                    <ul class="feedback-list" id="fbList">
-                        <li>Жауап көлемі жеткілікті.</li>
-                        <li>Дәлелдер мен себеп-салдар байланысы келтірілген.</li>
-                        <li>Дескриптор талаптарына сәйкес келеді.</li>
+                    <ul class="feedback-list" id="mainFbList">
+                        <li>Жауап көлемі дескрипторға сай.</li>
+                        <li>Дескриптор талаптарымен сәйкестік байқалады.</li>
+                        <li>Себеп-салдар мен дәлелдерді нақтылау ұсынылады.</li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2-ЗАКЛАДКА: БӨЛЕК СТРАНИЦА — ЕРЕКШЕ БАЛАЛАРҒА АРНАЛҒАН БЕТ -->
+        <div class="page-view" id="view-special">
+            <div class="special-page">
+                <div class="special-banner">
+                    <h2>♿ Ерекше білімді қажет ететін балаларға арналған бет</h2>
+                    <p>Оқуға ыңғайлы ірі қаріп, жоғары контраст және қолдау көрсететін қысқа кері байланыс бөлімі.</p>
+                </div>
+
+                <div class="descriptor-box">
+                    <div class="box-title">📌 Дескриптор енгізу бөлімі</div>
+                    <div class="field" style="margin-bottom: 0;">
+                        <label for="specialDescriptor">Бағалау дескрипторы / талаптары:</label>
+                        <input type="text" id="specialDescriptor" value="Негізгі ойды түсінікті жеткізу және мысал келтіру.">
+                    </div>
+                </div>
+
+                <div class="photo-upload-box">
+                    <input type="file" id="specialCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'special')">
+                    <button type="button" class="btn-camera" onclick="document.getElementById('specialCameraInput').click()">📷 Фотоға түсіріп жүктеу</button>
+                    <div class="photo-status" id="specialPhotoStatus"></div>
+                    <div class="photo-preview" id="specialPhotoPreview">
+                        <img id="specialPreviewImg" src="" alt="Жүктелген фото">
+                    </div>
+                </div>
+
+                <div class="work-grid">
+                    <div>
+                        <div class="field">
+                            <label for="specialStudentName">Оқушының аты-жөні:</label>
+                            <input type="text" id="specialStudentName" value="Абай Гүлзат">
+                        </div>
+                        <div class="field">
+                            <label for="specialAnswerText">Оқушы жауабы:</label>
+                            <textarea id="specialAnswerText" rows="4">Өсімдіктер жарық арқылы қорек түзеді және оттегі бөледі.</textarea>
+                        </div>
+                        <button type="button" class="btn-check" onclick="evaluateWork('special')">Дескриптормен тексеру</button>
+                    </div>
+
+                    <div class="feedback-card">
+                        <h3 id="specialFbTitle" style="color: #ffe082; font-size: 1.15rem;">✅ Абай Гүлзат жұмысы бағаланды!</h3>
+                        <div class="metrics">
+                            <span id="specialFbScore">Балл: 8 / 10</span>
+                            <span id="specialFbWords">Сөз саны: 9 сөз</span>
+                        </div>
+                        <div style="font-weight: 700; color: #ffe082; margin-bottom: 8px; font-size: 1rem;">Қолдау кері байланысы:</div>
+                        <ul class="feedback-list" id="specialFbList">
+                            <li>Жақсы талпыныс! Ойың түсінікті.</li>
+                            <li>Дескрипторға сәйкес келеді.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        function toggleInclusiveMode() {
-            const enabled = document.getElementById("inclusiveSwitch").checked;
-            document.body.classList.toggle("inclusive-mode", enabled);
-            evaluateByDescriptor();
+        function switchTab(tabName) {
+            document.getElementById("tab-main").classList.toggle("active", tabName === "main");
+            document.getElementById("tab-special").classList.toggle("active", tabName === "special");
+
+            document.getElementById("view-main").classList.toggle("active", tabName === "main");
+            document.getElementById("view-special").classList.toggle("active", tabName === "special");
         }
 
-        function handlePhoto(event) {
+        function handlePhoto(event, prefix) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById("previewImg").src = e.target.result;
-                document.getElementById("photoPreview").style.display = "block";
-                document.getElementById("photoStatus").textContent = "📷 Фото жүктелді: " + file.name;
+                document.getElementById(prefix + "PreviewImg").src = e.target.result;
+                document.getElementById(prefix + "PhotoPreview").style.display = "block";
+                document.getElementById(prefix + "PhotoStatus").textContent = "📷 Фото жүктелді: " + file.name;
             };
             reader.readAsDataURL(file);
         }
 
-        function evaluateByDescriptor() {
-            const name = document.getElementById("studentName").value.trim() || "Оқушы";
-            const descriptor = document.getElementById("descriptorInput").value.trim();
-            const answer = document.getElementById("answerText").value.trim();
-            const inclusive = document.getElementById("inclusiveSwitch").checked;
+        function evaluateWork(prefix) {
+            const name = document.getElementById(prefix + "StudentName").value.trim() || "Оқушы";
+            const descriptor = document.getElementById(prefix + "Descriptor").value.trim();
+            const answer = document.getElementById(prefix + "AnswerText").value.trim();
+            const isSpecial = (prefix === "special");
 
             const words = answer ? answer.split(/\s+/).length : 0;
 
@@ -425,15 +525,15 @@
 
             if (words === 0) {
                 score = 0;
-                comments.push(inclusive ? "Жауап жазылмаған. Қысқаша жауап жаз." : "Жауап мәтіні енгізілмеген.");
+                comments.push(isSpecial ? "Жауап жазылмаған. Қысқа сөйлем жаз." : "Жауап мәтіні енгізілмеген.");
             } else {
                 const lengthScore = words >= 15 ? 5 : (words >= 8 ? 3 : 2);
                 const descScore = descWords.length === 0 ? 3 : Math.min(5, Math.round((matchedCount / descWords.length) * 5) + 1);
                 score = Math.min(10, lengthScore + descScore);
 
-                if (inclusive) {
+                if (isSpecial) {
                     comments.push("Жақсы талпыныс! Ойың түсінікті.");
-                    comments.push(score >= 7 ? "Дескрипторға сәйкес келеді." : "Тағы бір нақты мысал немесе сөйлем қосып көр.");
+                    comments.push(score >= 7 ? "Дескрипторға сәйкес келеді." : "Тағы бір нақты сөйлем қосып көр.");
                 } else {
                     comments.push(words >= 10 ? "Жауап көлемі дескрипторға сай." : "Жауапты толығырақ жазу қажет.");
                     comments.push(matchedCount > 0 ? "Дескриптор талаптарымен сәйкестік байқалады." : "Дескриптордағы негізгі ойды нақтырақ көрсетіңіз.");
@@ -441,11 +541,11 @@
                 }
             }
 
-            document.getElementById("fbTitle").textContent = "✅ " + name + " жұмысы бағаланды!";
-            document.getElementById("fbScore").textContent = "Балл: " + score + " / 10";
-            document.getElementById("fbWords").textContent = "Сөз саны: " + words + " сөз";
+            document.getElementById(prefix + "FbTitle").textContent = "✅ " + name + " жұмысы бағаланды!";
+            document.getElementById(prefix + "FbScore").textContent = "Балл: " + score + " / 10";
+            document.getElementById(prefix + "FbWords").textContent = "Сөз саны: " + words + " сөз";
 
-            const list = document.getElementById("fbList");
+            const list = document.getElementById(prefix + "FbList");
             list.innerHTML = "";
             comments.forEach(item => {
                 const li = document.createElement("li");
