@@ -24,10 +24,65 @@
             font-family: 'Montserrat', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: linear-gradient(135deg, #e0f7fa 0%, #e8eaf6 50%, #f3e5f5 100%);
             color: var(--text-gray);
             line-height: 1.6;
+        }
+
+        /* Top Navigation Bar */
+        nav {
+            background: rgba(4, 13, 58, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 2px solid var(--cyan-glow);
+        }
+
+        .nav-brand {
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e3f2fd;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 20px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--cyan-glow);
+        }
+
+        .nav-links a.code-tab {
+            background: linear-gradient(90deg, #00e5ff, #2979ff);
+            color: #040d3a;
+            font-weight: 800;
         }
 
         /* Header / Hero Section */
@@ -37,8 +92,6 @@
             padding: 60px 20px;
             text-align: center;
             border-bottom: 6px solid var(--cyan-glow);
-            position: relative;
-            overflow: hidden;
         }
 
         .hero-badge {
@@ -69,23 +122,53 @@
             color: #e3f2fd;
         }
 
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
         .btn-primary {
             background: linear-gradient(90deg, #00e5ff, #2979ff);
             color: #040d3a;
-            padding: 14px 32px;
+            padding: 13px 28px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 800;
-            font-size: 1rem;
-            display: inline-block;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: transform 0.2s, box-shadow 0.2s;
             border: none;
             cursor: pointer;
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: 2px solid var(--cyan-glow);
+            padding: 12px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 229, 255, 0.2);
+            transform: translateY(-2px);
         }
 
         /* Main Container */
@@ -205,7 +288,7 @@
             font-weight: 600;
         }
 
-        /* Interactive Demo Section (Matches Figures 1-4) */
+        /* Interactive Demo Section */
         .demo-section {
             background: linear-gradient(135deg, #ffffff 0%, #f3e5f5 100%);
             border: 3px solid #6a1b9a;
@@ -283,6 +366,53 @@
             color: #1b5e20;
         }
 
+        /* Dedicated Code Loader Section */
+        .code-section {
+            background: #061338;
+            color: #e3f2fd;
+            border: 3px solid var(--cyan-glow);
+            border-radius: 22px;
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 15px 40px rgba(4, 13, 58, 0.25);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .code-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .code-viewer {
+            background: #02081b;
+            color: #80deea;
+            border: 1.5px solid #1e3a8a;
+            border-radius: 14px;
+            padding: 20px;
+            max-height: 420px;
+            overflow: auto;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            font-weight: 700;
+            color: #69f0ae;
+            min-height: 24px;
+        }
+
         /* Algorithm Steps */
         .algo-steps {
             display: flex;
@@ -339,15 +469,28 @@
 </head>
 <body>
 
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <a href="#" class="nav-brand">🤖 AI КЕРІ БАЙЛАНЫС ГЕНЕРАТОРЫ</a>
+        <div class="nav-links">
+            <a href="#poster-info">Жоба туралы</a>
+            <a href="#demo">AI Тексеріс</a>
+            <a href="#code-loader" class="code-tab">💾 Код жүктеу</a>
+        </div>
+    </nav>
+
     <!-- HERO SECTION -->
     <header>
         <div class="hero-badge">🤖 ЖАСАНДЫ ИНТЕЛЛЕКТ НЕГІЗІНДЕГІ БІЛІМ БЕРУ ЖҮЙЕСІ</div>
         <h1>AI КЕРІ БАЙЛАНЫС ГЕНЕРАТОРЫ</h1>
         <p>Мұғалімдерге арналған БЖБ/ТЖБ жұмыстарын автоматты тексеру және дескрипторға негізделген кері байланыс қалыптастыру жүйесі</p>
-        <a href="#demo" class="btn-primary">Жүйені сынап көру (Демо) ↓</a>
+        <div class="hero-actions">
+            <a href="#demo" class="btn-primary">Жүйені сынап көру (Демо) ↓</a>
+            <a href="#code-loader" class="btn-secondary">💾 Код жүктеу бөліміне өту</a>
+        </div>
     </header>
 
-    <div class="container">
+    <div class="container" id="poster-info">
 
         <!-- 3-COLUMN POSTER STRUCTURE -->
         <div class="grid-3">
@@ -508,6 +651,27 @@
             </div>
         </section>
 
+        <!-- DEDICATED CODE LOADER SECTION -->
+        <section id="code-loader" class="code-section">
+            <div class="code-header">
+                <div class="section-pill" style="margin-bottom: 0;">💾 Код жүктеу бөлімі (GitHub-қа орналастыру үшін)</div>
+                <span style="font-size: 0.9rem; color: #80deea;">Файл: <strong>index.html</strong></span>
+            </div>
+            <p style="margin-bottom: 16px; color: #bbdefb;">
+                Бұл бөлім арқылы сайттың бастапқы кодын көшіріп алуға немесе <strong>index.html</strong> файлы ретінде жүктеп алып, GitHub репозиторийіне салуға болады.
+            </p>
+
+            <div class="code-toolbar">
+                <button class="btn-primary" onclick="downloadSourceCode()">⬇️ index.html файлын жүктеу</button>
+                <button class="btn-secondary" onclick="copySourceCode()">📋 Кодты көшіру</button>
+                <button class="btn-secondary" onclick="toggleCodePreview()">👁️ Кодты көрсету / жасыру</button>
+            </div>
+
+            <div class="status-msg" id="codeStatus"></div>
+
+            <div class="code-viewer" id="codePreview">Код жүктелуде...</div>
+        </section>
+
         <!-- ADVANTAGES -->
         <div class="card">
             <div class="section-pill">🏆 Жүйенің артықшылықтары</div>
@@ -564,6 +728,44 @@
                 listEl.appendChild(li);
             });
         }
+
+        function getFullPageSource() {
+            return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        }
+
+        function loadCodeViewer() {
+            document.getElementById('codePreview').textContent = getFullPageSource();
+        }
+
+        function copySourceCode() {
+            const code = getFullPageSource();
+            navigator.clipboard.writeText(code).then(() => {
+                document.getElementById('codeStatus').textContent = "✅ Код алмасу буферіне көшірілді! GitHub-тағы index.html файлына қоя аласыз.";
+            }).catch(() => {
+                document.getElementById('codeStatus').textContent = "ℹ️ Төмендегі терезеден кодты қолмен (Ctrl+A, Ctrl+C) көшіріп алыңыз.";
+            });
+        }
+
+        function downloadSourceCode() {
+            const code = getFullPageSource();
+            const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            document.getElementById('codeStatus').textContent = "✅ index.html файлы жүктелді! Енді оны GitHub репозиторийіне жүктеңіз.";
+        }
+
+        function toggleCodePreview() {
+            const viewer = document.getElementById('codePreview');
+            viewer.style.display = (viewer.style.display === "none") ? "block" : "none";
+        }
+
+        window.addEventListener("DOMContentLoaded", loadCodeViewer);
     </script>
 </body>
 </html>
