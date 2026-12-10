@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Кері Байланыс Генераторы</title>
+    <title>AI Кері Байланыс Генераторы / Генератор Обратной Связи AI</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <style>
@@ -43,8 +43,16 @@
             border-bottom: 4px solid #00e5ff;
         }
 
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
         .site-header h1 {
-            font-size: 1.65rem;
+            font-size: 1.6rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -55,6 +63,31 @@
             font-size: 0.92rem;
             color: #e3f2fd;
             margin-bottom: 18px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(0, 229, 255, 0.6);
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #00e5ff;
+            color: #040d3a;
         }
 
         .tab-bar {
@@ -147,7 +180,7 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .btn-camera {
@@ -161,17 +194,20 @@
             cursor: pointer;
         }
 
-        .photo-preview {
-            display: none;
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-top: 8px;
             margin-bottom: 12px;
         }
 
-        .photo-preview img {
-            max-width: 100%;
-            max-height: 190px;
+        .photo-gallery img {
+            max-width: 180px;
+            max-height: 140px;
             border-radius: 10px;
             border: 2px solid #7e57c2;
+            object-fit: cover;
         }
 
         .photo-status {
@@ -340,8 +376,16 @@
 
     <div class="site-shell">
         <div class="site-header">
-            <h1>🤖 AI Кері Байланыс Генераторы</h1>
-            <p>БЖБ/ТЖБ жұмыстарын дескриптор арқылы тексеру және конструктивті кері байланыс жүйесі</p>
+            <div class="header-top">
+                <div>
+                    <h1 id="siteTitle">🤖 AI КЕРІ БАЙЛАНЫС ГЕНЕРАТОРЫ</h1>
+                    <p id="siteSubtitle">БЖБ/ТЖБ жұмыстарын дескриптор арқылы тексеру және конструктивті кері байланыс жүйесі</p>
+                </div>
+                <div class="lang-switch" role="group">
+                    <button type="button" class="lang-btn active" id="lang-kk" onclick="setLanguage('kk')">ҚАЗ</button>
+                    <button type="button" class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
+                </div>
+            </div>
 
             <div class="tab-bar" role="tablist">
                 <button type="button" class="tab-btn active" id="tab-main" onclick="switchTab('main')">
@@ -357,61 +401,57 @@
         <div class="page-view active" id="view-main">
             <div class="info-strip">
                 <div class="info-card">
-                    <strong>1. Дескрипторды фотомен енгізу</strong>
-                    <span>Дескрипторды фотоға түсіріп жүктеңіз немесе жазыңыз.</span>
+                    <strong id="step1Title">1. Дескрипторды фотомен енгізу</strong>
+                    <span id="step1Desc">Дескрипторды фотоға түсіріп жүктеңіз немесе жазыңыз.</span>
                 </div>
                 <div class="info-card">
-                    <strong>2. OCR арқылы жұмысты тану</strong>
-                    <span>Оқушы жазуын фотоға түсіріп жүктеңіз — мәтін OCR арқылы танылады.</span>
+                    <strong id="step2Title">2. Бірнеше фотомен OCR тану</strong>
+                    <span id="step2Desc">Жұмыстың бір немесе бірнеше фотосын жүктеңіз — мәтін OCR арқылы танылады.</span>
                 </div>
                 <div class="info-card">
-                    <strong>3. Кері байланыс</strong>
-                    <span>Дескрипторға сәйкестікке қарай балл мен кері байланыс алыңыз.</span>
+                    <strong id="step3Title">3. Қос тілдегі талдау</strong>
+                    <span id="step3Desc">Дескрипторға сәйкестікке қарай балл мен кері байланыс алыңыз.</span>
                 </div>
             </div>
 
             <!-- Дескрипторды фото арқылы енгізу -->
             <div class="descriptor-box">
-                <div class="box-title">📌 Дескрипторды фото арқылы енгізу бөлімі</div>
+                <div class="box-title" id="mainDescBoxTitle">📌 Дескрипторды фото арқылы енгізу бөлімі</div>
                 <div class="photo-bar">
-                    <input type="file" id="mainDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'main', 'Desc')">
-                    <button type="button" class="btn-camera" onclick="document.getElementById('mainDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
+                    <input type="file" id="mainDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handleDescriptorPhoto(event, 'main')">
+                    <button type="button" class="btn-camera" id="mainDescPhotoBtn" onclick="document.getElementById('mainDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
                     <span class="photo-status" id="mainDescPhotoStatus"></span>
                 </div>
-                <div class="photo-preview" id="mainDescPhotoPreview">
-                    <img id="mainDescPreviewImg" src="" alt="Дескриптор фотосы">
-                </div>
+                <div class="photo-gallery" id="mainDescPhotoGallery"></div>
                 <div class="field" style="margin-bottom: 0;">
-                    <label for="mainDescriptor">Дескриптор мәтіні (OCR арқылы танылған немесе енгізілген талаптар):</label>
+                    <label for="mainDescriptor" id="mainDescLabel">Дескриптор мәтіні (OCR арқылы танылған немесе енгізілген талаптар):</label>
                     <input type="text" id="mainDescriptor" value="Анықтаманың дұрыстығы, себеп-салдар байланысы және мысал/дәлелдің болуы.">
                 </div>
             </div>
 
-            <!-- Жұмысты фотомен жүктеу және OCR арқылы тану -->
+            <!-- Жұмысқа бірнеше фото енгізу және дескриптормен сәйкестендіріп тексеру -->
             <div class="work-grid">
                 <div>
                     <div class="field">
-                        <label for="mainStudentName">Оқушының аты-жөні:</label>
+                        <label for="mainStudentName" id="mainNameLabel">Оқушының аты-жөні:</label>
                         <input type="text" id="mainStudentName" value="Абай Гүлзат">
                     </div>
 
                     <div class="field">
-                        <label>Оқушы жазуын фотоға түсіріп жүктеу (OCR):</label>
+                        <label id="mainWorkPhotoLabel">Оқушы жұмысына бірнеше фото енгізу (OCR):</label>
                         <div class="photo-bar" style="margin-bottom: 6px;">
-                            <input type="file" id="mainWorkPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'main', 'Work')">
-                            <button type="button" class="btn-camera" onclick="document.getElementById('mainWorkPhotoInput').click()">📷 Жұмысты фотоға түсіріп жүктеу</button>
+                            <input type="file" id="mainWorkPhotoInput" accept="image/*" capture="environment" multiple style="display: none;" onchange="handleWorkPhotos(event, 'main')">
+                            <button type="button" class="btn-camera" id="mainWorkPhotoBtn" onclick="document.getElementById('mainWorkPhotoInput').click()">📷 Бірнеше фото жүктеу (OCR)</button>
                             <span class="photo-status" id="mainWorkPhotoStatus"></span>
                         </div>
-                        <div class="photo-preview" id="mainWorkPhotoPreview">
-                            <img id="mainWorkPreviewImg" src="" alt="Оқушы жұмысының фотосы">
-                        </div>
+                        <div class="photo-gallery" id="mainWorkPhotoGallery"></div>
                     </div>
 
                     <div class="field">
-                        <label for="mainAnswerText">Оқушының жұмыс жауабы (OCR мәтіні):</label>
+                        <label for="mainAnswerText" id="mainAnswerLabel">Оқушының жұмыс жауабы (OCR мәтіні):</label>
                         <textarea id="mainAnswerText" rows="4">Фотосинтез — өсімдіктердің күн сәулесі арқылы бейорганикалық заттардан органикалық зат түзу процесі. Себебі хлорофилл жарық энергиясын сіңіріп, оттегі бөледі.</textarea>
                     </div>
-                    <button type="button" class="btn-check" onclick="matchAndEvaluate('main')">Дескриптормен сәйкестендіріп тексеру</button>
+                    <button type="button" class="btn-check" id="mainCheckBtn" onclick="matchAndEvaluate('main')">Дескриптормен сәйкестендіріп тексеру</button>
                 </div>
 
                 <div class="feedback-card">
@@ -420,11 +460,10 @@
                         <span id="mainFbScore">Балл: 8 / 10</span>
                         <span id="mainFbMatch">Сәйкестік: 67%</span>
                     </div>
-                    <div style="font-weight: 700; color: #311b92; margin-bottom: 8px; font-size: 0.9rem;">Кері байланыс:</div>
+                    <div id="mainFbHeading" style="font-weight: 700; color: #311b92; margin-bottom: 8px; font-size: 0.9rem;">Кері байланыс:</div>
                     <ul class="feedback-list" id="mainFbList">
-                        <li>Дескриптор талаптарымен сәйкестік анықталды.</li>
-                        <li>Жауап көлемі мен мазмұны жеткілікті.</li>
-                        <li>Дескриптордағы қалған элементтерді толықтыру ұсынылады.</li>
+                        <li>Сәйкес келген талаптар: Анықтаманың дұрыстығы, себеп-салдар байланысы.</li>
+                        <li>Толықтыруды қажет ететін бөліктер: мысал/дәлелдің болуы.</li>
                     </ul>
                 </div>
             </div>
@@ -434,22 +473,20 @@
         <div class="page-view" id="view-special">
             <div class="special-page">
                 <div class="special-banner">
-                    <h2>Ерекше білімді қажет ететін балаларға арналған бет</h2>
-                    <p>Оқуға ыңғайлы ірі қаріп, жоғары контраст, OCR мәтін тану және қолдау көрсететін қысқа кері байланыс бөлімі.</p>
+                    <h2 id="specialBannerTitle">Ерекше білімді қажет ететін балаларға арналған бет</h2>
+                    <p id="specialBannerDesc">Оқуға ыңғайлы ірі қаріп, жоғары контраст, бірнеше фотомен OCR тану және қолдау көрсететін кері байланыс.</p>
                 </div>
 
                 <div class="descriptor-box">
-                    <div class="box-title">Дескрипторды фото арқылы енгізу бөлімі</div>
+                    <div class="box-title" id="specialDescBoxTitle">Дескрипторды фото арқылы енгізу бөлімі</div>
                     <div class="photo-bar">
-                        <input type="file" id="specialDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'special', 'Desc')">
-                        <button type="button" class="btn-camera" onclick="document.getElementById('specialDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
+                        <input type="file" id="specialDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handleDescriptorPhoto(event, 'special')">
+                        <button type="button" class="btn-camera" id="specialDescPhotoBtn" onclick="document.getElementById('specialDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
                         <span class="photo-status" id="specialDescPhotoStatus"></span>
                     </div>
-                    <div class="photo-preview" id="specialDescPhotoPreview">
-                        <img id="specialDescPreviewImg" src="" alt="Дескриптор фотосы">
-                    </div>
+                    <div class="photo-gallery" id="specialDescPhotoGallery"></div>
                     <div class="field" style="margin-bottom: 0;">
-                        <label for="specialDescriptor">Дескриптор мәтіні:</label>
+                        <label for="specialDescriptor" id="specialDescLabel">Дескриптор мәтіні:</label>
                         <input type="text" id="specialDescriptor" value="Негізгі ойды түсінікті жеткізу және мысал келтіру.">
                     </div>
                 </div>
@@ -457,27 +494,25 @@
                 <div class="work-grid">
                     <div>
                         <div class="field">
-                            <label for="specialStudentName">Оқушының аты-жөні:</label>
+                            <label for="specialStudentName" id="specialNameLabel">Оқушының аты-жөні:</label>
                             <input type="text" id="specialStudentName" value="Абай Гүлзат">
                         </div>
 
                         <div class="field">
-                            <label>Оқушы жазуын фотоға түсіріп жүктеу (OCR):</label>
+                            <label id="specialWorkPhotoLabel">Оқушы жұмысына бірнеше фото енгізу (OCR):</label>
                             <div class="photo-bar" style="margin-bottom: 6px;">
-                                <input type="file" id="specialWorkPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'special', 'Work')">
-                                <button type="button" class="btn-camera" onclick="document.getElementById('specialWorkPhotoInput').click()">📷 Жұмысты фотоға түсіріп жүктеу</button>
+                                <input type="file" id="specialWorkPhotoInput" accept="image/*" capture="environment" multiple style="display: none;" onchange="handleWorkPhotos(event, 'special')">
+                                <button type="button" class="btn-camera" id="specialWorkPhotoBtn" onclick="document.getElementById('specialWorkPhotoInput').click()">📷 Бірнеше фото жүктеу (OCR)</button>
                                 <span class="photo-status" id="specialWorkPhotoStatus"></span>
                             </div>
-                            <div class="photo-preview" id="specialWorkPhotoPreview">
-                                <img id="specialWorkPreviewImg" src="" alt="Оқушы жұмысының фотосы">
-                            </div>
+                            <div class="photo-gallery" id="specialWorkPhotoGallery"></div>
                         </div>
 
                         <div class="field">
-                            <label for="specialAnswerText">Оқушының жұмыс жауабы (OCR мәтіні):</label>
+                            <label for="specialAnswerText" id="specialAnswerLabel">Оқушының жұмыс жауабы (OCR мәтіні):</label>
                             <textarea id="specialAnswerText" rows="4">Өсімдіктер жарық арқылы қорек түзеді және оттегі бөледі.</textarea>
                         </div>
-                        <button type="button" class="btn-check" onclick="matchAndEvaluate('special')">Дескриптормен сәйкестендіріп тексеру</button>
+                        <button type="button" class="btn-check" id="specialCheckBtn" onclick="matchAndEvaluate('special')">Дескриптормен сәйкестендіріп тексеру</button>
                     </div>
 
                     <div class="feedback-card">
@@ -486,10 +521,10 @@
                             <span id="specialFbScore">Балл: 7 / 10</span>
                             <span id="specialFbMatch">Сәйкестік: 50%</span>
                         </div>
-                        <div style="font-weight: 700; color: #ffe082; margin-bottom: 8px; font-size: 1rem;">Қолдау кері байланысы:</div>
+                        <div id="specialFbHeading" style="font-weight: 700; color: #ffe082; margin-bottom: 8px; font-size: 1rem;">Қолдау кері байланысы:</div>
                         <ul class="feedback-list" id="specialFbList">
                             <li>Жақсы талпыныс! Ойың түсінікті.</li>
-                            <li>Дескриптордағы негізгі ойға сәйкес келеді.</li>
+                            <li>Мына талапты толықтырып көр: мысал келтіру.</li>
                         </ul>
                     </div>
                 </div>
@@ -498,6 +533,127 @@
     </div>
 
     <script>
+        let currentLang = "kk";
+
+        const i18n = {
+            kk: {
+                siteTitle: "🤖 AI КЕРІ БАЙЛАНЫС ГЕНЕРАТОРЫ",
+                siteSubtitle: "БЖБ/ТЖБ жұмыстарын дескриптор арқылы тексеру және конструктивті кері байланыс жүйесі",
+                tabMain: "📌 Негізгі бет",
+                tabSpecial: "Ерекше балаларға арналған бет",
+                step1Title: "1. Дескрипторды фотомен енгізу",
+                step1Desc: "Дескрипторды фотоға түсіріп жүктеңіз немесе жазыңыз.",
+                step2Title: "2. Бірнеше фотомен OCR тану",
+                step2Desc: "Жұмыстың бір немесе бірнеше фотосын жүктеңіз — мәтін OCR арқылы танылады.",
+                step3Title: "3. Қос тілдегі талдау",
+                step3Desc: "Дескрипторға сәйкестікке қарай балл мен кері байланыс алыңыз.",
+                descBoxTitle: "📌 Дескрипторды фото арқылы енгізу бөлімі",
+                descPhotoBtn: "📷 Дескрипторды фотоға түсіріп жүктеу",
+                descLabel: "Дескриптор мәтіні (OCR арқылы танылған немесе енгізілген талаптар):",
+                nameLabel: "Оқушының аты-жөні:",
+                workPhotoLabel: "Оқушы жұмысына бірнеше фото енгізу (OCR):",
+                workPhotoBtn: "📷 Бірнеше фото жүктеу (OCR)",
+                answerLabel: "Оқушының жұмыс жауабы (OCR мәтіні):",
+                checkBtn: "Дескриптормен сәйкестендіріп тексеру",
+                fbHeading: "Кері байланыс:",
+                specialFbHeading: "Қолдау кері байланысы:",
+                specialBannerTitle: "Ерекше білімді қажет ететін балаларға арналған бет",
+                specialBannerDesc: "Оқуға ыңғайлы ірі қаріп, жоғары контраст, бірнеше фотомен OCR тану және қолдау көрсететін кері байланыс.",
+                scorePrefix: "Балл: ",
+                matchPrefix: "Сәйкестік: ",
+                evaluatedSuffix: " жұмысы бағаланды!",
+                noAnswer: "Жауап мәтіні енгізілмеген.",
+                noAnswerSpecial: "Жауап жазылмаған. Қысқа сөйлем жаз.",
+                matchedPrefix: "Сәйкес келген талаптар: ",
+                noMatch: "Дескриптор талаптарымен тікелей сәйкестік аз байқалды.",
+                missingPrefix: "Толықтыруды қажет ететін бөліктер: ",
+                allMatched: "Барлық дескриптор талаптары қамтылған.",
+                specialGood: "Жақсы талпыныс! Ойың түсінікті.",
+                specialTry: "Мына талапты толықтырып көр: ",
+                specialDone: "Дескриптор талаптарына сай орындалған."
+            },
+            ru: {
+                siteTitle: "🤖 ГЕНЕРАТОР ОБРАТНОЙ СВЯЗИ AI",
+                siteSubtitle: "Система автоматической проверки работ СОР/СОЧ и формирования обратной связи по дескрипторам",
+                tabMain: "📌 Основная страница",
+                tabSpecial: "Страница для детей с особыми потребностями",
+                step1Title: "1. Ввод дескриптора по фото",
+                step1Desc: "Сфотографируйте и загрузите дескриптор или введите его текстом.",
+                step2Title: "2. Распознавание нескольких фото (OCR)",
+                step2Desc: "Загрузите одно или несколько фото работы — текст распознаётся через OCR.",
+                step3Title: "3. Двуязычный анализ",
+                step3Desc: "Получите балл и обратную связь по соответствию дескриптору.",
+                descBoxTitle: "📌 Раздел ввода дескриптора по фото",
+                descPhotoBtn: "📷 Сфотографировать и загрузить дескриптор",
+                descLabel: "Текст дескриптора (распознанный через OCR или введённые критерии):",
+                nameLabel: "ФИО ученика:",
+                workPhotoLabel: "Загрузка нескольких фото работы ученика (OCR):",
+                workPhotoBtn: "📷 Загрузить несколько фото (OCR)",
+                answerLabel: "Ответ ученика по работе (текст OCR):",
+                checkBtn: "Проверить по дескриптору",
+                fbHeading: "Обратная связь:",
+                specialFbHeading: "Поддерживающая обратная связь:",
+                specialBannerTitle: "Страница для детей с особыми образовательными потребностями",
+                specialBannerDesc: "Крупный шрифт, высокий контраст, распознавание нескольких фото через OCR и понятная обратная связь.",
+                scorePrefix: "Балл: ",
+                matchPrefix: "Совпадение: ",
+                evaluatedSuffix: " — работа проверена!",
+                noAnswer: "Текст ответа не введён.",
+                noAnswerSpecial: "Ответ не написан. Напиши короткое предложение.",
+                matchedPrefix: "Выполненные критерии: ",
+                noMatch: "Прямое совпадение с критериями дескриптора не выявлено.",
+                missingPrefix: "Требуют дополнения: ",
+                allMatched: "Все требования дескриптора учтены.",
+                specialGood: "Хорошая попытка! Мысль понятна.",
+                specialTry: "Попробуй дополнить этот пункт: ",
+                specialDone: "Выполнено в соответствии с дескриптором."
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === "ru" ? "ru" : "kk";
+            document.getElementById("lang-kk").classList.toggle("active", lang === "kk");
+            document.getElementById("lang-ru").classList.toggle("active", lang === "ru");
+
+            const t = i18n[lang];
+            document.getElementById("siteTitle").textContent = t.siteTitle;
+            document.getElementById("siteSubtitle").textContent = t.siteSubtitle;
+            document.getElementById("tab-main").textContent = t.tabMain;
+            document.getElementById("tab-special").textContent = t.tabSpecial;
+            document.getElementById("step1Title").textContent = t.step1Title;
+            document.getElementById("step1Desc").textContent = t.step1Desc;
+            document.getElementById("step2Title").textContent = t.step2Title;
+            document.getElementById("step2Desc").textContent = t.step2Desc;
+            document.getElementById("step3Title").textContent = t.step3Title;
+            document.getElementById("step3Desc").textContent = t.step3Desc;
+
+            document.getElementById("mainDescBoxTitle").textContent = t.descBoxTitle;
+            document.getElementById("mainDescPhotoBtn").textContent = t.descPhotoBtn;
+            document.getElementById("mainDescLabel").textContent = t.descLabel;
+            document.getElementById("mainNameLabel").textContent = t.nameLabel;
+            document.getElementById("mainWorkPhotoLabel").textContent = t.workPhotoLabel;
+            document.getElementById("mainWorkPhotoBtn").textContent = t.workPhotoBtn;
+            document.getElementById("mainAnswerLabel").textContent = t.answerLabel;
+            document.getElementById("mainCheckBtn").textContent = t.checkBtn;
+            document.getElementById("mainFbHeading").textContent = t.fbHeading;
+
+            document.getElementById("specialBannerTitle").textContent = t.specialBannerTitle;
+            document.getElementById("specialBannerDesc").textContent = t.specialBannerDesc;
+            document.getElementById("specialDescBoxTitle").textContent = t.descBoxTitle;
+            document.getElementById("specialDescPhotoBtn").textContent = t.descPhotoBtn;
+            document.getElementById("specialDescLabel").textContent = t.descLabel;
+            document.getElementById("specialNameLabel").textContent = t.nameLabel;
+            document.getElementById("specialWorkPhotoLabel").textContent = t.workPhotoLabel;
+            document.getElementById("specialWorkPhotoBtn").textContent = t.workPhotoBtn;
+            document.getElementById("specialAnswerLabel").textContent = t.answerLabel;
+            document.getElementById("specialCheckBtn").textContent = t.checkBtn;
+            document.getElementById("specialFbHeading").textContent = t.specialFbHeading;
+
+            matchAndEvaluate("main");
+            matchAndEvaluate("special");
+        }
+
         function switchTab(tabName) {
             document.getElementById("tab-main").classList.toggle("active", tabName === "main");
             document.getElementById("tab-special").classList.toggle("active", tabName === "special");
@@ -506,58 +662,103 @@
             document.getElementById("view-special").classList.toggle("active", tabName === "special");
         }
 
-        async function runOcrOnFile(file, statusEl, targetEl, labelText) {
-            if (typeof Tesseract === "undefined") {
-                statusEl.textContent = "📷 " + labelText + " жүктелді (OCR кітапханасы жүктелмеді, мәтінді қолмен енгізіңіз).";
-                return;
-            }
-
-            statusEl.textContent = "🔍 OCR арқылы " + labelText.toLowerCase() + " танылуда...";
-            try {
-                const result = await Tesseract.recognize(file, "rus+eng", {
-                    logger: m => {
-                        if (m.status === "recognizing text" && typeof m.progress === "number") {
-                            const pct = Math.round(m.progress * 100);
-                            statusEl.textContent = "🔍 OCR тану: " + pct + "%...";
-                        }
-                    }
-                });
-
-                const recognizedText = (result.data && result.data.text ? result.data.text : "")
-                    .replace(/\s+/g, " ")
-                    .trim();
-
-                if (recognizedText.length > 0) {
-                    targetEl.value = recognizedText;
-                    statusEl.textContent = "✅ OCR арқылы мәтін танылды!";
-                } else {
-                    statusEl.textContent = "📷 Фото жүктелді, бірақ айқын мәтін табылмады. Мәтінді қолмен тексеріңіз.";
-                }
-            } catch (err) {
-                statusEl.textContent = "📷 Фото жүктелді. OCR уақытша қолжетімсіз, мәтінді қолмен енгізіңіз.";
-            }
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
         }
 
-        function handlePhoto(event, prefix, kind) {
+        async function recognizeSingleImage(file, onProgress) {
+            if (typeof Tesseract === "undefined") return "";
+            const result = await Tesseract.recognize(file, "rus+eng", {
+                logger: m => {
+                    if (m.status === "recognizing text" && typeof m.progress === "number" && onProgress) {
+                        onProgress(Math.round(m.progress * 100));
+                    }
+                }
+            });
+            return (result.data && result.data.text ? result.data.text : "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        async function handleDescriptorPhoto(event, prefix) {
             const file = event.target.files[0];
             if (!file) return;
 
-            const isDesc = (kind === "Desc");
-            const labelText = isDesc ? "Дескриптор фотосы" : "Жұмыс фотосы";
-            const statusEl = document.getElementById(prefix + kind + "PhotoStatus");
-            const targetEl = document.getElementById(prefix + (isDesc ? "Descriptor" : "AnswerText"));
+            const statusEl = document.getElementById(prefix + "DescPhotoStatus");
+            const galleryEl = document.getElementById(prefix + "DescPhotoGallery");
+            const targetEl = document.getElementById(prefix + "Descriptor");
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                document.getElementById(prefix + kind + "PreviewImg").src = e.target.result;
-                document.getElementById(prefix + kind + "PhotoPreview").style.display = "block";
-                runOcrOnFile(file, statusEl, targetEl, labelText);
-            };
-            reader.readAsDataURL(file);
+            const dataUrl = await readFileAsDataUrl(file);
+            galleryEl.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = dataUrl;
+            img.alt = "Descriptor photo";
+            galleryEl.appendChild(img);
+
+            statusEl.textContent = currentLang === "ru" ? "🔍 Распознавание дескриптора (OCR)..." : "🔍 Дескриптор OCR арқылы танылуда...";
+            const text = await recognizeSingleImage(file, pct => {
+                statusEl.textContent = (currentLang === "ru" ? "🔍 OCR: " : "🔍 OCR тану: ") + pct + "%";
+            });
+
+            if (text.length > 0) {
+                targetEl.value = text;
+                statusEl.textContent = currentLang === "ru" ? "✅ Дескриптор распознан!" : "✅ Дескриптор мәтіні танылды!";
+                matchAndEvaluate(prefix);
+            } else {
+                statusEl.textContent = currentLang === "ru" ? "📷 Фото загружено, введите текст вручную." : "📷 Фото жүктелді, мәтінді қолмен енгізіңіз.";
+            }
+        }
+
+        async function handleWorkPhotos(event, prefix) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const statusEl = document.getElementById(prefix + "WorkPhotoStatus");
+            const galleryEl = document.getElementById(prefix + "WorkPhotoGallery");
+            const answerEl = document.getElementById(prefix + "AnswerText");
+
+            galleryEl.innerHTML = "";
+            for (const file of files) {
+                const dataUrl = await readFileAsDataUrl(file);
+                const img = document.createElement("img");
+                img.src = dataUrl;
+                img.alt = file.name;
+                galleryEl.appendChild(img);
+            }
+
+            const recognizedParts = [];
+            for (let i = 0; i < files.length; i++) {
+                statusEl.textContent = currentLang === "ru"
+                    ? `🔍 Распознавание фото ${i + 1} из ${files.length}...`
+                    : `🔍 ${files.length} фотоның ${i + 1}-і танылуда...`;
+
+                const partText = await recognizeSingleImage(files[i]);
+                if (partText.length > 0) {
+                    recognizedParts.push(partText);
+                }
+            }
+
+            if (recognizedParts.length > 0) {
+                answerEl.value = recognizedParts.join(" ");
+                statusEl.textContent = currentLang === "ru"
+                    ? `✅ Распознано фото: ${recognizedParts.length} из ${files.length}`
+                    : `✅ Танылған фото саны: ${files.length}-ден ${recognizedParts.length}`;
+                matchAndEvaluate(prefix);
+            } else {
+                statusEl.textContent = currentLang === "ru"
+                    ? `📷 Загружено фото: ${files.length}. Проверьте или введите текст вручную.`
+                    : `📷 Жүктелген фото саны: ${files.length}. Мәтінді тексеріңіз немесе жазыңыз.`;
+            }
         }
 
         function matchAndEvaluate(prefix) {
-            const name = document.getElementById(prefix + "StudentName").value.trim() || "Оқушы";
+            const t = i18n[currentLang];
+            const name = document.getElementById(prefix + "StudentName").value.trim() || (currentLang === "ru" ? "Ученик" : "Оқушы");
             const descriptor = document.getElementById(prefix + "Descriptor").value.trim();
             const answer = document.getElementById(prefix + "AnswerText").value.trim();
             const isSpecial = (prefix === "special");
@@ -565,7 +766,7 @@
             const words = answer ? answer.split(/\s+/).length : 0;
 
             const criteriaParts = descriptor
-                .split(/,|;|\bжәне\b|\bнемесе\b/i)
+                .split(/,|;|\bжәне\b|\bнемесе\b|\bи\b|\bили\b/i)
                 .map(part => part.trim())
                 .filter(part => part.length > 0);
 
@@ -600,35 +801,35 @@
 
             if (words === 0) {
                 score = 0;
-                comments.push(isSpecial ? "Жауап жазылмаған. Қысқа сөйлем жаз." : "Жауап мәтіні енгізілмеген.");
+                comments.push(isSpecial ? t.noAnswerSpecial : t.noAnswer);
             } else {
                 const lengthBonus = words >= 12 ? 2 : 1;
                 score = Math.min(10, Math.round(matchRatio * 8) + lengthBonus);
 
                 if (isSpecial) {
-                    comments.push("Жақсы талпыныс! Ойың түсінікті.");
+                    comments.push(t.specialGood);
                     if (missingParts.length > 0) {
-                        comments.push("Мына талапты толықтырып көр: " + missingParts[0] + ".");
+                        comments.push(t.specialTry + missingParts[0] + ".");
                     } else {
-                        comments.push("Дескриптор талаптарына сай орындалған.");
+                        comments.push(t.specialDone);
                     }
                 } else {
                     if (matchedParts.length > 0) {
-                        comments.push("Сәйкес келген талаптар: " + matchedParts.join(", ") + ".");
+                        comments.push(t.matchedPrefix + matchedParts.join(", ") + ".");
                     } else {
-                        comments.push("Дескриптор талаптарымен тікелей сәйкестік аз байқалды.");
+                        comments.push(t.noMatch);
                     }
                     if (missingParts.length > 0) {
-                        comments.push("Толықтыруды қажет ететін бөліктер: " + missingParts.join(", ") + ".");
+                        comments.push(t.missingPrefix + missingParts.join(", ") + ".");
                     } else {
-                        comments.push("Барлық дескриптор талаптары қамтылған.");
+                        comments.push(t.allMatched);
                     }
                 }
             }
 
-            document.getElementById(prefix + "FbTitle").textContent = "✅ " + name + " жұмысы бағаланды!";
-            document.getElementById(prefix + "FbScore").textContent = "Балл: " + score + " / 10";
-            document.getElementById(prefix + "FbMatch").textContent = "Сәйкестік: " + matchPercent + "%";
+            document.getElementById(prefix + "FbTitle").textContent = "✅ " + name + t.evaluatedSuffix;
+            document.getElementById(prefix + "FbScore").textContent = t.scorePrefix + score + " / 10";
+            document.getElementById(prefix + "FbMatch").textContent = t.matchPrefix + matchPercent + "%";
 
             const list = document.getElementById(prefix + "FbList");
             list.innerHTML = "";
