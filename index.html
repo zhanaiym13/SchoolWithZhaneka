@@ -56,7 +56,6 @@
             margin-bottom: 18px;
         }
 
-        /* Закладкалар (Қойындылар) */
         .tab-bar {
             display: flex;
             gap: 10px;
@@ -142,40 +141,39 @@
             margin-bottom: 10px;
         }
 
-        .photo-upload-box {
-            background: #f8f5ff;
-            border: 2px dashed #6a1b9a;
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 20px;
-            text-align: center;
+        .desc-photo-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .btn-camera {
             background: linear-gradient(90deg, #0d47a1, #6a1b9a);
             color: #ffffff;
             border: none;
-            padding: 11px 22px;
+            padding: 10px 18px;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             cursor: pointer;
         }
 
         .photo-preview {
             display: none;
-            margin-top: 12px;
+            margin-top: 10px;
+            margin-bottom: 12px;
         }
 
         .photo-preview img {
             max-width: 100%;
-            max-height: 210px;
+            max-height: 190px;
             border-radius: 10px;
             border: 2px solid #7e57c2;
         }
 
         .photo-status {
-            margin-top: 8px;
             font-size: 0.85rem;
             font-weight: 700;
             color: #1b5e20;
@@ -263,7 +261,6 @@
             font-weight: 800;
         }
 
-        /* Бөлек страница: Ерекше балаларға арналған бет */
         .special-page {
             background: #161822;
             color: #ffffff;
@@ -292,7 +289,6 @@
         }
 
         .special-page .descriptor-box,
-        .special-page .photo-upload-box,
         .special-page .feedback-card {
             background: #222636;
             color: #ffffff;
@@ -319,7 +315,7 @@
             background: #ffd54f;
             color: #11131b;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.96rem;
         }
 
         .special-page .metrics {
@@ -335,7 +331,7 @@
 
         .special-page .photo-status {
             color: #a5d6a7;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
         }
     </style>
 </head>
@@ -346,13 +342,12 @@
             <h1>🤖 AI Кері Байланыс Генераторы</h1>
             <p>БЖБ/ТЖБ жұмыстарын дескриптор арқылы тексеру және конструктивті кері байланыс жүйесі</p>
 
-            <!-- Закладкалар -->
             <div class="tab-bar" role="tablist">
                 <button type="button" class="tab-btn active" id="tab-main" onclick="switchTab('main')">
                     📌 Негізгі бет
                 </button>
                 <button type="button" class="tab-btn" id="tab-special" onclick="switchTab('special')">
-                    ♿ Ерекше балаларға арналған бет
+                    Ерекше балаларға арналған бет
                 </button>
             </div>
         </div>
@@ -361,39 +356,37 @@
         <div class="page-view active" id="view-main">
             <div class="info-strip">
                 <div class="info-card">
-                    <strong>1. Дескриптор орнату</strong>
-                    <span>Бағалау критерийлері мен талаптарды бөлек енгізіңіз.</span>
+                    <strong>1. Дескрипторды фотомен енгізу</strong>
+                    <span>Дескрипторды фотоға түсіріп жүктеңіз немесе жазыңыз.</span>
                 </div>
                 <div class="info-card">
-                    <strong>2. Жұмысты жүктеу</strong>
-                    <span>Жауапты мәтінмен жазыңыз немесе фотоға түсіріп жүктеңіз.</span>
+                    <strong>2. Жауаппен сәйкестендіру</strong>
+                    <span>Оқушы жауабын енгізілген дескриптор талаптарымен салыстырыңыз.</span>
                 </div>
                 <div class="info-card">
                     <strong>3. Кері байланыс</strong>
-                    <span>Дескрипторға сай балл мен кері байланыс алыңыз.</span>
+                    <span>Сәйкестікке қарай балл мен кері байланыс алыңыз.</span>
                 </div>
             </div>
 
-            <!-- Бөлек дескриптор блогы -->
+            <!-- Дескрипторды фото арқылы енгізу -->
             <div class="descriptor-box">
-                <div class="box-title">📌 Дескриптор енгізу бөлімі</div>
+                <div class="box-title">📌 Дескрипторды фото арқылы енгізу бөлімі</div>
+                <div class="desc-photo-bar">
+                    <input type="file" id="mainDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handleDescriptorPhoto(event, 'main')">
+                    <button type="button" class="btn-camera" onclick="document.getElementById('mainDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
+                    <span class="photo-status" id="mainDescPhotoStatus"></span>
+                </div>
+                <div class="photo-preview" id="mainDescPhotoPreview">
+                    <img id="mainDescPreviewImg" src="" alt="Дескриптор фотосы">
+                </div>
                 <div class="field" style="margin-bottom: 0;">
-                    <label for="mainDescriptor">Бағалау дескрипторы / талаптары:</label>
+                    <label for="mainDescriptor">Дескриптор мәтіні (фотодан оқылған немесе енгізілген талаптар):</label>
                     <input type="text" id="mainDescriptor" value="Анықтаманың дұрыстығы, себеп-салдар байланысы және мысал/дәлелдің болуы.">
                 </div>
             </div>
 
-            <!-- Фотоға түсіріп жүктеу -->
-            <div class="photo-upload-box">
-                <input type="file" id="mainCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'main')">
-                <button type="button" class="btn-camera" onclick="document.getElementById('mainCameraInput').click()">📷 Фотоға түсіріп жүктеу</button>
-                <div class="photo-status" id="mainPhotoStatus"></div>
-                <div class="photo-preview" id="mainPhotoPreview">
-                    <img id="mainPreviewImg" src="" alt="Жүктелген фото">
-                </div>
-            </div>
-
-            <!-- Жұмысты тексеру және кері байланыс -->
+            <!-- Жұмыс жауабын дескриптормен сәйкестендіріп тексеру -->
             <div class="work-grid">
                 <div>
                     <div class="field">
@@ -401,50 +394,49 @@
                         <input type="text" id="mainStudentName" value="Абай Гүлзат">
                     </div>
                     <div class="field">
-                        <label for="mainAnswerText">Оқушы жауабы:</label>
+                        <label for="mainAnswerText">Оқушының жұмыс жауабы:</label>
                         <textarea id="mainAnswerText" rows="4">Фотосинтез — өсімдіктердің күн сәулесі арқылы бейорганикалық заттардан органикалық зат түзу процесі. Себебі хлорофилл жарық энергиясын сіңіріп, оттегі бөледі.</textarea>
                     </div>
-                    <button type="button" class="btn-check" onclick="evaluateWork('main')">Дескриптормен тексеру</button>
+                    <button type="button" class="btn-check" onclick="matchAndEvaluate('main')">Дескриптормен сәйкестендіріп тексеру</button>
                 </div>
 
                 <div class="feedback-card">
                     <h3 id="mainFbTitle" style="color: #1b5e20; font-size: 1.05rem;">✅ Абай Гүлзат жұмысы бағаланды!</h3>
                     <div class="metrics">
                         <span id="mainFbScore">Балл: 8 / 10</span>
-                        <span id="mainFbWords">Сөз саны: 19 сөз</span>
+                        <span id="mainFbMatch">Сәйкестік: 67%</span>
                     </div>
                     <div style="font-weight: 700; color: #311b92; margin-bottom: 8px; font-size: 0.9rem;">Кері байланыс:</div>
                     <ul class="feedback-list" id="mainFbList">
-                        <li>Жауап көлемі дескрипторға сай.</li>
-                        <li>Дескриптор талаптарымен сәйкестік байқалады.</li>
-                        <li>Себеп-салдар мен дәлелдерді нақтылау ұсынылады.</li>
+                        <li>Дескриптор талаптарымен сәйкестік анықталды.</li>
+                        <li>Жауап көлемі мен мазмұны жеткілікті.</li>
+                        <li>Дескриптордағы қалған элементтерді толықтыру ұсынылады.</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <!-- 2-ЗАКЛАДКА: БӨЛЕК СТРАНИЦА — ЕРЕКШЕ БАЛАЛАРҒА АРНАЛҒАН БЕТ -->
+        <!-- 2-ЗАКЛАДКА: ЕРЕКШЕ БАЛАЛАРҒА АРНАЛҒАН БЕТ -->
         <div class="page-view" id="view-special">
             <div class="special-page">
                 <div class="special-banner">
-                    <h2>♿ Ерекше білімді қажет ететін балаларға арналған бет</h2>
+                    <h2>Ерекше білімді қажет ететін балаларға арналған бет</h2>
                     <p>Оқуға ыңғайлы ірі қаріп, жоғары контраст және қолдау көрсететін қысқа кері байланыс бөлімі.</p>
                 </div>
 
                 <div class="descriptor-box">
-                    <div class="box-title">📌 Дескриптор енгізу бөлімі</div>
-                    <div class="field" style="margin-bottom: 0;">
-                        <label for="specialDescriptor">Бағалау дескрипторы / талаптары:</label>
-                        <input type="text" id="specialDescriptor" value="Негізгі ойды түсінікті жеткізу және мысал келтіру.">
+                    <div class="box-title">Дескрипторды фото арқылы енгізу бөлімі</div>
+                    <div class="desc-photo-bar">
+                        <input type="file" id="specialDescPhotoInput" accept="image/*" capture="environment" style="display: none;" onchange="handleDescriptorPhoto(event, 'special')">
+                        <button type="button" class="btn-camera" onclick="document.getElementById('specialDescPhotoInput').click()">📷 Дескрипторды фотоға түсіріп жүктеу</button>
+                        <span class="photo-status" id="specialDescPhotoStatus"></span>
                     </div>
-                </div>
-
-                <div class="photo-upload-box">
-                    <input type="file" id="specialCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(event, 'special')">
-                    <button type="button" class="btn-camera" onclick="document.getElementById('specialCameraInput').click()">📷 Фотоға түсіріп жүктеу</button>
-                    <div class="photo-status" id="specialPhotoStatus"></div>
-                    <div class="photo-preview" id="specialPhotoPreview">
-                        <img id="specialPreviewImg" src="" alt="Жүктелген фото">
+                    <div class="photo-preview" id="specialDescPhotoPreview">
+                        <img id="specialDescPreviewImg" src="" alt="Дескриптор фотосы">
+                    </div>
+                    <div class="field" style="margin-bottom: 0;">
+                        <label for="specialDescriptor">Дескриптор мәтіні:</label>
+                        <input type="text" id="specialDescriptor" value="Негізгі ойды түсінікті жеткізу және мысал келтіру.">
                     </div>
                 </div>
 
@@ -455,22 +447,22 @@
                             <input type="text" id="specialStudentName" value="Абай Гүлзат">
                         </div>
                         <div class="field">
-                            <label for="specialAnswerText">Оқушы жауабы:</label>
+                            <label for="specialAnswerText">Оқушының жұмыс жауабы:</label>
                             <textarea id="specialAnswerText" rows="4">Өсімдіктер жарық арқылы қорек түзеді және оттегі бөледі.</textarea>
                         </div>
-                        <button type="button" class="btn-check" onclick="evaluateWork('special')">Дескриптормен тексеру</button>
+                        <button type="button" class="btn-check" onclick="matchAndEvaluate('special')">Дескриптормен сәйкестендіріп тексеру</button>
                     </div>
 
                     <div class="feedback-card">
                         <h3 id="specialFbTitle" style="color: #ffe082; font-size: 1.15rem;">✅ Абай Гүлзат жұмысы бағаланды!</h3>
                         <div class="metrics">
-                            <span id="specialFbScore">Балл: 8 / 10</span>
-                            <span id="specialFbWords">Сөз саны: 9 сөз</span>
+                            <span id="specialFbScore">Балл: 7 / 10</span>
+                            <span id="specialFbMatch">Сәйкестік: 50%</span>
                         </div>
                         <div style="font-weight: 700; color: #ffe082; margin-bottom: 8px; font-size: 1rem;">Қолдау кері байланысы:</div>
                         <ul class="feedback-list" id="specialFbList">
                             <li>Жақсы талпыныс! Ойың түсінікті.</li>
-                            <li>Дескрипторға сәйкес келеді.</li>
+                            <li>Дескриптордағы негізгі ойға сәйкес келеді.</li>
                         </ul>
                     </div>
                 </div>
@@ -487,20 +479,20 @@
             document.getElementById("view-special").classList.toggle("active", tabName === "special");
         }
 
-        function handlePhoto(event, prefix) {
+        function handleDescriptorPhoto(event, prefix) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById(prefix + "PreviewImg").src = e.target.result;
-                document.getElementById(prefix + "PhotoPreview").style.display = "block";
-                document.getElementById(prefix + "PhotoStatus").textContent = "📷 Фото жүктелді: " + file.name;
+                document.getElementById(prefix + "DescPreviewImg").src = e.target.result;
+                document.getElementById(prefix + "DescPhotoPreview").style.display = "block";
+                document.getElementById(prefix + "DescPhotoStatus").textContent = "📷 Дескриптор фотосы жүктелді: " + file.name;
             };
             reader.readAsDataURL(file);
         }
 
-        function evaluateWork(prefix) {
+        function matchAndEvaluate(prefix) {
             const name = document.getElementById(prefix + "StudentName").value.trim() || "Оқушы";
             const descriptor = document.getElementById(prefix + "Descriptor").value.trim();
             const answer = document.getElementById(prefix + "AnswerText").value.trim();
@@ -508,17 +500,37 @@
 
             const words = answer ? answer.split(/\s+/).length : 0;
 
-            const descWords = descriptor
-                .toLowerCase()
-                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()—]/g, " ")
-                .split(/\s+/)
-                .filter(w => w.length >= 4);
+            // Дескриптордағы талаптарды бөліктерге бөліп, жұмыс жауабымен сәйкестендіру
+            const criteriaParts = descriptor
+                .split(/,|;|\bжәне\b|\bнемесе\b/i)
+                .map(part => part.trim())
+                .filter(part => part.length > 0);
 
             const answerLower = answer.toLowerCase();
-            let matchedCount = 0;
-            descWords.forEach(dw => {
-                if (answerLower.includes(dw)) matchedCount++;
+            let matchedParts = [];
+            let missingParts = [];
+
+            criteriaParts.forEach(part => {
+                const keyTokens = part
+                    .toLowerCase()
+                    .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()—]/g, " ")
+                    .split(/\s+/)
+                    .filter(token => token.length >= 4);
+
+                const isPartMatched = keyTokens.length === 0
+                    ? answerLower.length > 0
+                    : keyTokens.some(token => answerLower.includes(token.slice(0, Math.min(token.length, 6))));
+
+                if (isPartMatched) {
+                    matchedParts.push(part);
+                } else {
+                    missingParts.push(part);
+                }
             });
+
+            const totalParts = criteriaParts.length || 1;
+            const matchRatio = words === 0 ? 0 : matchedParts.length / totalParts;
+            const matchPercent = Math.round(matchRatio * 100);
 
             let score = 0;
             let comments = [];
@@ -527,23 +539,33 @@
                 score = 0;
                 comments.push(isSpecial ? "Жауап жазылмаған. Қысқа сөйлем жаз." : "Жауап мәтіні енгізілмеген.");
             } else {
-                const lengthScore = words >= 15 ? 5 : (words >= 8 ? 3 : 2);
-                const descScore = descWords.length === 0 ? 3 : Math.min(5, Math.round((matchedCount / descWords.length) * 5) + 1);
-                score = Math.min(10, lengthScore + descScore);
+                const lengthBonus = words >= 12 ? 2 : 1;
+                score = Math.min(10, Math.round(matchRatio * 8) + lengthBonus);
 
                 if (isSpecial) {
                     comments.push("Жақсы талпыныс! Ойың түсінікті.");
-                    comments.push(score >= 7 ? "Дескрипторға сәйкес келеді." : "Тағы бір нақты сөйлем қосып көр.");
+                    if (missingParts.length > 0) {
+                        comments.push("Мына талапты толықтырып көр: " + missingParts[0] + ".");
+                    } else {
+                        comments.push("Дескриптор талаптарына сай орындалған.");
+                    }
                 } else {
-                    comments.push(words >= 10 ? "Жауап көлемі дескрипторға сай." : "Жауапты толығырақ жазу қажет.");
-                    comments.push(matchedCount > 0 ? "Дескриптор талаптарымен сәйкестік байқалады." : "Дескриптордағы негізгі ойды нақтырақ көрсетіңіз.");
-                    comments.push("Себеп-салдар мен дәлелдерді нақтылау ұсынылады.");
+                    if (matchedParts.length > 0) {
+                        comments.push("Сәйкес келген талаптар: " + matchedParts.join(", ") + ".");
+                    } else {
+                        comments.push("Дескриптор талаптарымен тікелей сәйкестік аз байқалды.");
+                    }
+                    if (missingParts.length > 0) {
+                        comments.push("Толықтыруды қажет ететін бөліктер: " + missingParts.join(", ") + ".");
+                    } else {
+                        comments.push("Барлық дескриптор талаптары қамтылған.");
+                    }
                 }
             }
 
             document.getElementById(prefix + "FbTitle").textContent = "✅ " + name + " жұмысы бағаланды!";
             document.getElementById(prefix + "FbScore").textContent = "Балл: " + score + " / 10";
-            document.getElementById(prefix + "FbWords").textContent = "Сөз саны: " + words + " сөз";
+            document.getElementById(prefix + "FbMatch").textContent = "Сәйкестік: " + matchPercent + "%";
 
             const list = document.getElementById(prefix + "FbList");
             list.innerHTML = "";
